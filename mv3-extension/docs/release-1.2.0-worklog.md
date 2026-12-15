@@ -112,3 +112,10 @@ This is the running rundown of everything on `pr/widget-skin-custom-css-indicato
 - **Included from PR #40 (Cody, merged):** `js/tools/on-demand/apply-figma-styles.js` secondary nav states (MenuStyles 8, 14, 16, 18), rebuilt dialog and per-group results summary. Reviewed by reading the diff only (guardrails CI passed); not executed here. Note: Setup Defaults V2 (1.3.1) turns the hover underline on for the secondary nav items when it runs after Apply Figma Styles, so it overrides an underline setting of "off" from the Figma file.
 - **Release prep:** version `1.3.2` in `manifest.json` and `js/background/service-worker.js`; new 1.3.2 entry in `html/changelog.html` (class `v1.3.2`); submission packet updated; package `civicplus-internal-toolkit-1.3.2.zip` built.
 - **Branch:** `feature/graphic-links-dark-preview`.
+
+### 2026-12-15 — 1.3.3 (Setup Defaults V2 text resizer, plus Cody's PR #42)
+
+- **Change:** Setup Defaults V2 (`js/tools/on-demand/setupDefaultsV2.js`, `setupMenuStyles()`) sets `TextResizer: true` on the main navigation wrapper (MenuStyles index 0, "MM Width"); `TextResizerRatio` stays `1`. The older `Setup default theme options.js` already used `TextResizer = true` with ratio `"1"`. Not run against a real theme.
+- **Included from PR #42 (Cody, merged):** `private-tools` loader in `js/background/context-menus.js` (reads `private-tools/tools.json` from a git-ignored folder, so it finds nothing in the store build), the `companionOf` field on Setup Defaults V2 so Apply Figma Styles can run it as an optional "Then run" step, and the rebuilt Apply Figma Styles wizard. The Generate Skins row in that wizard stays hidden unless the private tool is loaded (checked in code). `private-tools/` is in `.gitignore` and is not one of the folders copied into the zip. Reviewed by reading the diff only; not executed here.
+- **Release prep:** version `1.3.3` in `manifest.json` and `js/background/service-worker.js`; new 1.3.3 entry in `html/changelog.html` (class `v1.3.3`); submission packet updated; package `civicplus-internal-toolkit-1.3.3.zip` built.
+- **Branch:** `release/1.3.3`.
