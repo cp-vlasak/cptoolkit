@@ -376,7 +376,7 @@
     ms[0] = copyStyles(ms[0], {
       AdjustItemsToFillWidth: true,
       BackgroundColor: null,
-      TextResizer: false,
+      TextResizer: true,
       TextResizerRatio: 1
     });
 
