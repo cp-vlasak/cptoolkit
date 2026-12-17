@@ -191,7 +191,18 @@
         } else {
           if (debug) console.log(`SET: ${k}: ${v}`);
 
-          to[k] = v;
+          // Evolve's save rejects a text value in a number field ("120" where it
+          // expects 120). If the field already holds a number and we were handed
+          // numeric text, store it as a number.
+          if (typeof to[k] === "number" && typeof v === "string" && v.trim() !== "" && isFinite(Number(v))) {
+            to[k] = Number(v);
+          } else if (k === "FontSize" && v === null && typeof to[k] === "number") {
+            // "No font size" is stored as 0 in every theme (never null), and
+            // Evolve's save rejects null in this number field.
+            to[k] = 0;
+          } else {
+            to[k] = v;
+          }
         }
       } else {
         // Only warn for truly unexpected missing keys, not optional properties
@@ -300,7 +311,7 @@
     /* Body */
     ss[0] = copyStyles(ss[0], {
       // Skip FontSize if preserving Figma font sizes
-      ...(skipFigmaFontSizes ? {} : { FontSize: "0" }),
+      ...(skipFigmaFontSizes ? {} : { FontSize: 0 }),
       LineHeight: "1.5"
     });
 
@@ -348,8 +359,8 @@
 
     /* Bread Crumbs Wrapper */
     ss[23] = copyStyles(ss[23], {
-      BorderStyle: "1",
-      BorderWidth: "1"
+      BorderStyle: 1,
+      BorderWidth: 1
     });
   }
 
@@ -376,7 +387,7 @@
     ms[0] = copyStyles(ms[0], {
       AdjustItemsToFillWidth: true,
       BackgroundColor: null,
-      TextResizer: false,
+      TextResizer: true,
       TextResizerRatio: 1
     });
 
@@ -591,8 +602,10 @@ padding-right: 10px;
     }
     madeChanges = true;
     let contentOverlap = getContentOverlap ? getContentOverlap() : null;
-    if (!contentOverlap) contentOverlap = null;
-    if (contentOverlap < 0) contentOverlap = -contentOverlap;
+    // The prompt returns text ("120"). Turn it into a number: Evolve's save
+    // rejects text in a number field. Anything that isn't a usable number is skipped.
+    const overlapNumber = parseFloat(contentOverlap);
+    contentOverlap = Number.isFinite(overlapNumber) && overlapNumber !== 0 ? Math.abs(overlapNumber) : null;
     let bannerMinHeight = null;
     if (getBannerMinHeight) {
       const answer = getBannerMinHeight();
