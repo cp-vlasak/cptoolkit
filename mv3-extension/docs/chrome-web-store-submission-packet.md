@@ -12,9 +12,9 @@ Purpose: keep the upload/review notes for the MV3 Web Store readiness submission
 - Local unpacked test folder: the same `mv3-extension` source folder
 - Production build folder: none; the Store package is assembled directly from the tested source tree
 - Upload artifact: `mv3-extension/dist/civicplus-internal-toolkit-1.3.3.zip`
-- Verified size: 2,327,481 bytes
+- Verified size: 2,327,897 bytes
 - Verified runtime file count: 211
-- SHA-256: `6B17A92146F77BF78E287542CC6B5E070C36D3AF71AD5ADC6DB502CD37C13C98`
+- SHA-256: `0575C91441A69179DD4A701CA13A5E0A5D2CCBA147796D32F014764F542C5FE2`
 - Privacy policy URL: `https://cp-vlasak.github.io/cptoolkit/privacy.html`
 - Submission type: update to the existing Chrome Web Store item. Compared with 1.1.71, the 1.2.x line adds one permission, `declarativeContent` (green toolbar dot on CivicPlus-looking pages); 1.3.3 adds no permissions or manifest changes beyond the version number. The justification is in the permissions section below.
 
@@ -72,9 +72,9 @@ If the dashboard asks for data categories, review carefully with the final priva
 6. Review Package, Store Listing, Privacy Practices, and Distribution tabs.
 7. Submit for review.
 
-The artifact above was assembled and byte-compared against the source tree on 2026-12-03. If any runtime source file changes during acceptance testing, rebuild the ZIP and replace the size, file count, and SHA-256 recorded here.
+The artifact above was assembled and byte-compared against the source tree on 2026-12-17. If any runtime source file changes during acceptance testing, rebuild the ZIP and replace the size, file count, and SHA-256 recorded here.
 
-Version 1.3.3 is a patch on top of 1.3.2: (1) Setup Defaults V2 now sets the main navigation Text Resizer on (`TextResizer: true`, ratio `1`) in `setupMenuStyles()`. (2) It also packages Cody's merged PR #42: a loader in `js/background/context-menus.js` that looks for `private-tools/tools.json`, a folder that is git-ignored and is not one of the folders copied into the zip, so in the store build it finds nothing and changes nothing; a `companionOf` entry that lets Apply Figma Styles offer Setup Defaults V2 as an optional "Then run" step; and the rebuilt Apply Figma Styles wizard, whose Generate Skins step stays hidden unless the private tool is loaded. No new permissions, host access or remote code.
+Version 1.3.3 is a patch on top of 1.3.2: (1) Setup Defaults V2 now saves on Evolve: it sent text where Evolve's save expects numbers and a null font size on widget skin wrappers, which Evolve rejected with a redirect to its error page; `copyStyles()` in `setupDefaultsV2.js` now stores numbers as numbers and a null `FontSize` as `0`. It also sets the main navigation Text Resizer on (`TextResizer: true`, ratio `1`) in `setupMenuStyles()`. (2) It packages Cody's merged PR #42: a loader in `js/background/context-menus.js` that looks for `private-tools/tools.json`, a folder that is git-ignored and is not one of the folders copied into the zip, so in the store build it finds nothing and changes nothing; a `companionOf` entry that lets Apply Figma Styles offer Setup Defaults V2 as an optional "Then run" step; and the rebuilt Apply Figma Styles wizard, whose Generate Skins step stays hidden unless the private tool is loaded. No new permissions, host access or remote code.
 
 Version 1.3.2 is a patch on top of 1.3.1: (1) a new on-load tool, Graphic Link Dark Preview (`js/tools/on-load/graphic-link-dark-preview.js`, registered in `js/background/toolkit-injection-registry.js` for `/admin/graphiclinks.aspx` and in `data/on-load-tools.json`), adds a button that darkens the link rows on the Graphic Links list; it makes no network request and stores nothing; (2) the Apply Figma Styles on-demand tool (`js/tools/on-demand/apply-figma-styles.js`) applies secondary navigation level colors and underlines, with a rebuilt dialog and results summary (PR #40). No permissions or manifest fields changed apart from the version number in `manifest.json`, which is also in the `js/background/service-worker.js` header, plus the new changelog entry. The runtime file list adds one file (the tool script) to the 1.3.1 list. The manifest-scope guardrail check could not run locally because Node is not installed (it passes in CI). Local unpacked acceptance testing for 1.3.2 is pending with the release owner; do not upload until it passes.
 
